@@ -10,43 +10,43 @@ client = OpenAI(
     api_key=os.getenv("AKASHML_API_KEY"),
 )
 
-response = client.chat.completions.create(
+'''response = client.chat.completions.create(
         model="Qwen/Qwen3.8-27B",
         messages=[
             {"role": "user", "content": 'hi'}
         ],
     )
 
-print(response.choices[0].message.content) 
+print(response.choices[0].message.content) '''
 
 
 
 ## NEXT EXAMPLE ##
 
 
-# def get_reply(message):
-#     response = client.chat.completions.create(
-#         model="Qwen/Qwen3.8-27B",
-#         messages=[
-#             {"role": "user", "content": message}
-#         ],
-#     )
+def get_reply(message):
+    response = client.chat.completions.create(
+        model="Qwen/Qwen3.8-27B",
+        messages=[
+            {"role": "user", "content": message}
+        ],
+    )
 
-#     return response.choices[0].message.content
+    return response.choices[0].message.content
 
-# print("\nAI Chatbot Started!")
-# print("Type 'exit' to quit.\n")
+print("\nAI Chatbot Started!")
+print("Type 'exit' to quit.\n")
 
-# while True:
-#     user_input = input("You: ")
+while True:
+    user_input = input("You: ")
 
-#     if user_input.lower() == "exit":
-#         print("AI: Goodbye!")
-#         break
+    if user_input.lower() == "exit":
+        print("AI: Goodbye!")
+        break
 
-#     try:
-#         answer = get_reply(user_input)
-#         print(f"\nAI: {answer}\n")
+    try:
+        answer = get_reply(user_input)
+        print(f"\nAI: {answer}\n")
 
-#     except Exception as e:
-#         print(f"\nError: {e}\n")
+    except Exception as e:
+        print(f"\nError: {e}\n")
